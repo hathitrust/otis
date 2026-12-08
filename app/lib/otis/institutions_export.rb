@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
-# Used by DailyDigestMailer to report on action items requiring attention from
-# administrator.
+require "date"
+
+# Exports a list of institutions for partner use.
 module Otis
   class InstitutionsExport
     attr_reader :enabled_institutions, :enabled_for_login_institutions
@@ -20,6 +21,10 @@ module Otis
     # Only includes institutions with enabled=1 (excludes social login and private)
     def entityid_data
       @entityid_data ||= enabled_for_login_institutions.map { |i| "#{i.entityID}\t#{i.name}" }.join("\n")
+    end
+
+    def header
+      ["inst_id", "name", "Generated on #{Date.today.iso8601}"].join("\t")
     end
   end
 end
