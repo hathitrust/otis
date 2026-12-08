@@ -9,6 +9,7 @@ module Otis
       assert_not_nil ie
       assert_not_nil ie.enabled_institutions
       assert_not_nil ie.enabled_for_login_institutions
+      assert_not_nil ie.header
     end
   end
 end
